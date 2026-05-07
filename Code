@@ -1,0 +1,61 @@
+# Import required libraries
+import pandas as pd
+import numpy as np
+
+# Import machine learning tools
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
+
+# Step 1: Load the dataset
+# The dataset contains features extracted from MRI images and a target column
+data = pd.read_csv("brain_tumor_dataset.csv")
+
+# Display first few rows of dataset
+print("Dataset Preview:")
+print(data.head())
+
+# Step 2: Separate features and target variable
+# X contains input features
+# y contains output label (Tumor / No Tumor)
+
+X = data.drop("target", axis=1)
+y = data["target"]
+
+# Step 3: Split dataset into training and testing sets
+# 80% data for training
+# 20% data for testing
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Step 4: Create Logistic Regression model
+model = LogisticRegression()
+
+# Step 5: Train the model using training data
+model.fit(X_train, y_train)
+
+# Step 6: Make predictions using test data
+prediction = model.predict(X_test)
+
+# Step 7: Evaluate model performance
+
+accuracy = accuracy_score(y_test, prediction)
+precision = precision_score(y_test, prediction)
+recall = recall_score(y_test, prediction)
+f1 = f1_score(y_test, prediction)
+
+# Step 8: Display evaluation results
+
+print("\nModel Performance:")
+print("Accuracy :", accuracy)
+print("Precision:", precision)
+print("Recall   :", recall)
+print("F1 Score :", f1)
+
+# Step 9: Display confusion matrix
+
+cm = confusion_matrix(y_test, prediction)
+print("\nConfusion Matrix:")
+print(cm)
